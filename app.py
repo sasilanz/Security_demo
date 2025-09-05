@@ -20,7 +20,7 @@ LOGIN_PAGE = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SecureBank Online - Customer Login</title>
+    <title>SwissBank Online - Kundenportal</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>">
     <style>
         * {
@@ -152,50 +152,50 @@ LOGIN_PAGE = """
 <body>
     <div class="login-container">
         <div class="bank-header">
-            <div class="bank-logo">🏦</div>
-            <h1 class="bank-name">SecureBank Online</h1>
-            <p class="bank-tagline">Your Trusted Financial Partner</p>
+            <div class="bank-logo">🏛️</div>
+            <h1 class="bank-name">Dietikon Bank Online</h1>
+            <p class="bank-tagline">Ihr vertrauenswürdiger Finanzpartner</p>
         </div>
         
         <div class="demo-badge">
-            🎓 Educational Demo - Use Any Username & Password
+            🎓 Bildungs-Demo - Mit Benutzername und Passwort einloggen
         </div>
         
         <form method="POST" action="/login">
             <div class="form-group">
-                <label for="username">Username or Email:</label>
+                <label for="username">Benutzername oder E-Mail:</label>
                 <input type="text" 
                        id="username" 
                        name="username" 
-                       placeholder="Enter your username" 
+                       placeholder="Benutzername eingeben" 
                        required 
                        autocomplete="username">
             </div>
             
             <div class="form-group">
-                <label for="password">Password:</label>
+                <label for="password">Passwort:</label>
                 <input type="password" 
                        id="password" 
                        name="password" 
-                       placeholder="Enter your password" 
+                       placeholder="Passwort eingeben" 
                        required 
                        autocomplete="current-password">
             </div>
             
             <button type="submit" class="login-button">
-                🔐 Secure Login
+                🔐 Sicher Einloggen
             </button>
         </form>
         
         <div class="security-info">
-            <span class="security-badge">🔒 256-bit SSL</span>
-            <span class="security-badge">🛡️ Bank Security</span>
-            <span class="security-badge">✅ Verified</span>
+            <span class="security-badge">🔒 256-Bit SSL</span>
+            <span class="security-badge">🛡️ Bank-Sicherheit</span>
+            <span class="security-badge">✅ Verifiziert</span>
         </div>
         
         <div class="help-text">
-            For this demonstration, simply type any username and password.<br>
-            <span class="highlight">👀 Watch the big screen to see what happens!</span>
+            Für diese Demo geben Sie beliebige Benutzerdaten ein.<br>
+            <span class="highlight">👀 Schauen Sie auf die grosse Leinwand!</span>
         </div>
     </div>
 </body>
@@ -209,7 +209,7 @@ SUCCESS_PAGE = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Successful - SecureBank Online</title>
+    <title>Login Erfolgreich - Dietikon Bank Online</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
     <style>
         * {
@@ -326,44 +326,44 @@ SUCCESS_PAGE = """
 <body>
     <div class="success-container">
         <div class="success-icon">✅</div>
-        <h1>Welcome, {{ username }}!</h1>
-        <p class="welcome-message">Login successful! Access granted to your account dashboard.</p>
+        <h1>Willkommen, {{ username }}!</h1>
+        <p class="welcome-message">Login erfolgreich! Zugriff auf Ihr Konto-Dashboard gewährt.</p>
         
         <div class="danger-alert">
             <div class="danger-title">
                 <span>⚠️</span>
-                <span>SECURITY BREACH DETECTED!</span>
+                <span>SICHERHEITSVERLETZUNG ERKANNT!</span>
             </div>
-            <p>Your login credentials were just intercepted and are now visible to everyone on this WiFi network!</p>
+            <p>Ihre Login-Daten wurden soeben abgefangen und sind für alle in diesem WLAN-Netz sichtbar!</p>
             
             <div class="captured-info">
-                <strong>📡 CAPTURED DATA:</strong><br>
-                Username: <strong>{{ username }}</strong><br>
-                Password: <strong>{{ password_stars }}</strong> ({{ password_length }} characters)<br>
-                Timestamp: {{ timestamp }}<br>
-                Your IP: {{ user_ip }}
+                <strong>📡 ABGEFANGENE DATEN:</strong><br>
+                Benutzername: <strong>{{ username }}</strong><br>
+                Passwort: <strong>{{ password_stars }}</strong> ({{ password_length }} Zeichen)<br>
+                Zeitstempel: {{ timestamp }}<br>
+                Ihre IP: {{ user_ip }}
             </div>
             
-            <p><strong>In a real attack scenario, a criminal could now:</strong></p>
-            <div class="tip-item">💰 Access your bank account</div>
-            <div class="tip-item">📧 Read your emails</div>
-            <div class="tip-item">🔑 Try these credentials on other websites</div>
-            <div class="tip-item">🎯 Target you for further attacks</div>
+            <p><strong>In einem echten Angriff könnte ein Krimineller jetzt:</strong></p>
+            <div class="tip-item">💰 Auf Ihr Bankkonto zugreifen</div>
+            <div class="tip-item">📧 Ihre E-Mails lesen</div>
+            <div class="tip-item">🔑 Diese Login-Daten auf anderen Websites versuchen</div>
+            <div class="tip-item">🎯 Sie für weitere Angriffe ins Visier nehmen</div>
         </div>
         
         <div class="protection-tips">
             <div class="tips-title">
                 <span>🛡️</span>
-                <span>HOW TO PROTECT YOURSELF:</span>
+                <span>SO SCHÜTZEN SIE SICH:</span>
             </div>
-            <div class="tip-item">🔒 <strong>Always check for HTTPS</strong> - Look for the lock icon in your browser</div>
-            <div class="tip-item">🔢 <strong>Enable 2-Factor Authentication</strong> - Even if password is stolen, you're protected</div>
-            <div class="tip-item">🌐 <strong>Use a VPN on public WiFi</strong> - Encrypts all your internet traffic</div>
-            <div class="tip-item">🏠 <strong>Avoid sensitive activities on public networks</strong> - Wait until you're on trusted WiFi</div>
-            <div class="tip-item">🔐 <strong>Use a Password Manager</strong> - Generates unique passwords for every site</div>
+            <div class="tip-item">🔒 <strong>Immer auf HTTPS achten</strong> - Schauen Sie auf das Schloss-Symbol im Browser</div>
+            <div class="tip-item">🔢 <strong>2-Faktor-Authentifizierung aktivieren</strong> - Auch bei gestohlenem Passwort sind Sie geschützt</div>
+            <div class="tip-item">🌐 <strong>VPN in öffentlichen WLANs nutzen</strong> - Verschlüsselt Ihren gesamten Internet-Verkehr</div>
+            <div class="tip-item">🏠 <strong>Sensible Aktivitäten in öffentlichen Netzen vermeiden</strong> - Warten Sie auf vertrauenswürdiges WLAN</div>
+            <div class="tip-item">🔐 <strong>Passwort-Manager verwenden</strong> - Erstellt einzigartige Passwörter für jede Website</div>
         </div>
         
-        <a href="/" class="back-button">← Try Another Demo Login</a>
+        <a href="/" class="back-button">← Nochmal zum Demo Login</a>
     </div>
 </body>
 </html>
@@ -382,15 +382,15 @@ def login():
     
     # Create dramatic console output for demo purposes
     print(f"\n{'🚨' * 20}")
-    print(f"🚨 WIFI PASSWORD CAPTURE DETECTED! 🚨")
+    print(f"🚨 WLAN PASSWORT ABGEFANGEN! 🚨")
     print(f"{'🚨' * 20}")
-    print(f"⏰ Time: {timestamp}")
-    print(f"👤 Username: {username}")
-    print(f"🔓 Password: {password}")
-    print(f"📍 Source IP: {user_ip}")
-    print(f"🌐 Network: WiFi Training Room")
+    print(f"⏰ Zeit: {timestamp}")
+    print(f"👤 Benutzername: {username}")
+    print(f"🔓 Passwort: {password}")
+    print(f"📍 Quell-IP: {user_ip}")
+    print(f"🌐 Netzwerk: WLAN Schulungsraum")
     print(f"{'🚨' * 20}")
-    print(f"This is exactly what an attacker would see!")
+    print(f"Genau das würde ein Angreifer sehen!")
     print(f"{'🚨' * 20}\n")
     
     # Force immediate console output
@@ -413,15 +413,15 @@ def health():
     return {"status": "healthy", "message": "Demo app running"}, 200
 
 if __name__ == '__main__':
-    print("🎓 WiFi Security Education Demo for Seniors")
+    print("🎓 WLAN-Sicherheits Demo für Senioren")
     print("=" * 60)
-    print("⚠️  FOR EDUCATIONAL USE ONLY - Controlled Environment")
-    print("🏦 Realistic banking website simulation")
-    print("🔓 Accepts ANY username/password combination") 
-    print("📱 Accessible from all devices on WiFi network")
-    print("📺 Watch console output for captured credentials")
+    print("⚠️  NUR FÜR BILDUNGSZWECKE - Kontrollierte Umgebung")
+    print("🏦 Realistische Bank-Website Simulation")
+    print("🔓 Akzeptiert BELIEBIGE Benutzername/Passwort Kombination") 
+    print("📱 Zugänglich von allen Geräten im WLAN")
+    print("📺 Konsolen-Ausgabe für abgefangene Daten beobachten")
     print("=" * 60)
-    print("🚀 Starting server...")
+    print("🚀 Server wird gestartet...")
     
     # Port 8080 to avoid macOS conflicts, accessible on all network interfaces
     app.run(host='0.0.0.0', port=8080, debug=False)

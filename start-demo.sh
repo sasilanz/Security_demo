@@ -1,15 +1,15 @@
 #!/bin/bash
 
-echo "🎓 WiFi Security Demo for Seniors - Starting..."
-echo "=============================================="
+echo "🎓 WLAN-Sicherheits Demo - Wird gestartet..."
+echo "================================================================"
 
 # Check if Docker is running
 if ! docker info >/dev/null 2>&1; then
-    echo "❌ Docker is not running. Please start Docker Desktop first."
+    echo "❌ Docker läuft nicht. Bitte starten Sie zuerst Docker."
     exit 1
 fi
 
-echo "✅ Docker is running"
+echo "✅ Docker läuft"
 
 # Get the current IP address for network access
 IP_ADDRESS=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || echo "localhost")
