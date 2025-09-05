@@ -1,16 +1,2 @@
-# Network analysis and packet capture
-scapy==2.5.0
-pyshark==0.6
-
-# Web framework for demo applications
-flask==2.3.3
-requests==2.31.0
-
-# Utilities
-colorama==0.4.6
-argparse
-datetime
-
-# Development and testing
-pytest==7.4.3
-black==23.9.1
+Flask==2.3.3
+Werkzeug==2.3.7

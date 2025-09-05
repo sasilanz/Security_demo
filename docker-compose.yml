@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # Vulnerable Web Application
+  vulnerable-bank:
+    build: .
+    container_name: vulnerable-bank-demo
+    ports:
+      - "8080:8080"  # Avoid macOS port 5000 conflict
+    environment:
+      - FLASK_ENV=production
+      - TZ=Europe/Berlin
+    networks:
+      - demo-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Wireshark for Packet Capture (GUI)
+  wireshark:
+    image: lscr.io/linuxserver/wireshark:latest
+    container_name: wireshark-demo
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Berlin
+    volumes:
+      - ./captures:/captures
+    ports:
+      - "3000:3000"  # Wireshark web GUI
+    networks:
+      - demo-network
+    restart: unless-stopped
+    depends_on:
+      vulnerable-bank:
+        condition: service_healthy
+    cap_add:
+      - NET_ADMIN
+    profiles:
+      - with-wireshark  # Optional - start only when needed
+
+  # Simple packet capture tool (alternative to Wireshark GUI)
+  packet-logger:
+    image: nicolaka/netshoot
+    container_name: packet-logger-demo
+    command: >
+      sh -c "
+      echo '🎓 Senior WiFi Demo - Packet Capture Started';
+      echo '📡 Monitoring HTTP traffic on port 8080...';
+      echo '👀 Any login attempts will be displayed below:';
+      echo '================================================';
+      tcpdump -i any -A -s 0 'tcp port 8080 and (tcp[tcpflags] & tcp-push != 0)' 2>/dev/null |
+      grep -E '(username|password|POST)'
+      "
+    networks:
+      - demo-network
+    restart: unless-stopped
+    depends_on:
+      vulnerable-bank:
+        condition: service_healthy
+    cap_add:
+      - NET_ADMIN
+    profiles:
+      - with-capture  # Optional - for simple packet capture
+
+networks:
+  demo-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
